@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Privacy Policy — TicketSnap for Jira</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px; line-height: 1.7;
+      color: #172B4D; background: #F4F5F7;
+      padding: 48px 20px 80px;
+    }
+    .card {
+      max-width: 680px; margin: 0 auto;
+      background: #fff; border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      padding: 48px 52px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+    .logo svg { flex-shrink: 0; }
+    .logo span { font-weight: 700; font-size: 17px; }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .updated { font-size: 13px; color: #6B778C; margin-bottom: 36px; }
+    h2 { font-size: 16px; font-weight: 700; margin: 32px 0 10px; color: #172B4D; }
+    p  { margin-bottom: 12px; color: #344563; }
+    ul { margin: 8px 0 12px 20px; color: #344563; }
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: #E3FCEF; border: 1px solid #79F2C0;
+      border-radius: 8px; padding: 16px 20px;
+      margin: 24px 0; color: #006644; font-weight: 500;
+    }
+    a { color: #0052CC; }
+    footer { font-size: 13px; color: #6B778C; margin-top: 40px; padding-top: 20px; border-top: 1px solid #DFE1E6; }
+    @media (max-width: 600px) { .card { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <rect width="24" height="24" rx="6" fill="#0052CC"/>
+      <path d="M7 12h10M12 7l5 5-5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>TicketSnap for Jira</span>
+  </div>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: April 2026</p>
+
+  <div class="highlight">
+    <strong>The short version:</strong> TicketSnap never collects, transmits, or stores any of your data on external servers. Everything stays on your device and goes directly to your own Jira instance.
+  </div>
+
+  <h2>What data does the extension handle?</h2>
+  <p>TicketSnap handles the following data only when you explicitly trigger it:</p>
+  <ul>
+    <li><strong>Selected text</strong> — Text you highlight on any webpage before invoking the extension. This text is sent directly to your Jira instance as the ticket description.</li>
+    <li><strong>Email addresses from Google Chat</strong> — When used on <code>chat.google.com</code>, the extension reads email addresses from the page DOM to pre-fill the reporter field. This data is held in memory only and cleared immediately after the popup opens.</li>
+    <li><strong>Your Jira credentials</strong> — Your Jira URL, email address, and API token are stored locally in Chrome's <code>chrome.storage.local</code> on your device. Your API token is encrypted with AES-256 before storage using a key derived from your extension ID and Jira URL. It is never transmitted to anyone other than your own Jira instance.</li>
+    <li><strong>Extension preferences</strong> — Settings such as dark mode preference, default summary template, project key, and custom field defaults are stored locally on your device.</li>
+  </ul>
+
+  <h2>Is any data sent to third parties?</h2>
+  <p>No. The only external service TicketSnap communicates with is <strong>your own Jira instance</strong> (at the Atlassian domain you configure). No data is sent to the extension developer, any analytics service, or any other third party.</p>
+
+  <h2>Does the extension collect analytics or crash reports?</h2>
+  <p>No. TicketSnap contains no analytics code, tracking pixels, or crash reporting. We have no visibility into how or whether you use the extension.</p>
+
+  <h2>How is my API token protected?</h2>
+  <p>Your Atlassian API token is encrypted using AES-256-GCM before being stored in Chrome's local storage. The encryption key is derived from your Chrome extension ID and your Jira URL using PBKDF2 with 100,000 iterations. The plaintext token is never written to disk and is only decrypted in memory at the moment a ticket is created.</p>
+
+  <h2>What permissions does the extension use, and why?</h2>
+  <ul>
+    <li><strong>storage</strong> — To save your settings and encrypted credentials locally on your device.</li>
+    <li><strong>contextMenus</strong> — To add the "Create Jira Ticket" item to the right-click context menu when you select text.</li>
+    <li><strong>chat.google.com (host permission)</strong> — To run a content script on Google Chat that reads email addresses from the page for automatic reporter detection.</li>
+    <li><strong>Your Atlassian domain (optional permission)</strong> — Requested when you enter your Jira URL during setup. Required to make API calls to create tickets. You will see a Chrome permission dialog before this is granted.</li>
+  </ul>
+
+  <h2>Data retention</h2>
+  <p>All data is stored locally on your device and is never transmitted externally (except to your Jira instance as described above). You can delete all stored data at any time by removing the extension from Chrome, which wipes all local storage.</p>
+
+  <h2>Children's privacy</h2>
+  <p>This extension is intended for professional use and is not directed at children under 13. We do not knowingly collect information from children.</p>
+  <footer>
+    TicketSnap for Jira &mdash; Chrome Extension &bull; This policy applies solely to the TicketSnap for Jira Chrome extension.
+  </footer>
+
+</div>
+</body>
+</html>
